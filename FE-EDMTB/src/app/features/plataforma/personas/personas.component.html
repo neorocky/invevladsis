@@ -1,0 +1,133 @@
+<div class="max-w-screen-2xl mx-auto px-4">
+  <div class="flex flex-col gap-4 p-4">
+    <p-card class="flex flex-col gap-2">
+      <div class="flex justify-between items-center p-2 flex-wrap">
+        <h3 class="text-3xl my-1 font-semibold">
+          <span
+            class="pi pi-user"
+            style="font-size: 1.5rem; font-weight: bold"
+          ></span>
+          REGISTRO DE PERSONAS
+        </h3>
+
+        <p-button label="NUEVO EMPLEADO" (click)="showDialog(false, null)">
+          <i
+            class="pi pi-user-plus"
+            style="font-weight: bold; font-size: 1.2rem"
+          ></i
+        ></p-button>
+      </div>
+      <p-divider />
+
+      <!-- Filtros -->
+      <app-personas-filtros
+        (buscar)="obtenerRegistros($event)"
+      ></app-personas-filtros>
+    </p-card>
+    <!-- End Filtros -->
+
+    <!-- Tabla de Personas -->
+    <p-card>
+      <div class="flex justify-between">
+        <p class="text-xl font-semibold">Empleados Registrados</p>
+        <p-button
+          severity="secondary"
+          variant="outlined"
+          pTooltip="Actualizar"
+          tooltipPosition="top"
+          icon="pi pi-refresh"
+          (onClick)="obtenerRegistros()"
+        ></p-button>
+      </div>
+
+      <div *ngIf="loading" class="grid grid-cols-4 gap-6 my-4">
+        <p-skeleton
+          height="40px"
+          *ngFor="let item of itemsSkeleton"
+        ></p-skeleton>
+      </div>
+
+      <p-table
+        *ngIf="!loading"
+        [value]="personas"
+        stripedRows
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        [paginator]="true"
+        (onPage)="pageChange($event)"
+        [rows]="limit"
+        [first]="(page - 1) * limit"
+        responsiveLayout="scroll"
+      >
+        <ng-template #header>
+          <tr>
+            <th>Apellidos y Nombres</th>
+            <th>Cédula de Identidad</th>
+            <th>Cargo</th>
+            <th>Fecha Inicio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-persona>
+          <tr>
+            <td>
+              {{
+                `${persona.apellido1} ${persona.apellido2} ${persona.nombre1} ${persona.nombre2}`
+              }}
+            </td>
+            <td>{{ persona.nroId }}</td>
+            <td>{{ persona.cargo }}</td>
+            <td>{{ persona.creationDate | date : "dd/MM/yyyy" }}</td>
+            <td>
+              <p-tag
+                [severity]="formUtils.getColor(persona.estado.toLowerCase())"
+                [value]="persona.estado"
+              />
+            </td>
+            <!-- Acciones -->
+            <td class="flex justify-end gap-2">
+              <p-button
+                icon="pi pi-eye"
+                severity="info"
+                variant="outlined"
+                pTooltip="Ver"
+                tooltipPosition="top"
+                (onClick)="showDialog(true, persona)"
+              ></p-button>
+              <p-button
+                icon="pi pi-pencil"
+                pTooltip="Editar"
+                tooltipPosition="top"
+                severity="secondary"
+                variant="outlined"
+                (onClick)="showDialog(false, persona)"
+              ></p-button>
+
+              <p-button
+                icon="pi pi-trash"
+                pTooltip="Eliminar"
+                tooltipPosition="top"
+                severity="danger"
+                variant="outlined"
+                (onClick)="eliminarDialog($event, persona)"
+              ></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>
+
+@if(esModalVisible){
+<app-persona-modal
+  [visible]="esModalVisible"
+  (visibleChange)="closeDialog()"
+  (actualizarBandeja)="obtenerRegistros()"
+  [persona]="personaSeleccionada"
+  [readonly]="soloLectura"
+></app-persona-modal>
+}
+<p-toast />
+<p-confirmdialog />

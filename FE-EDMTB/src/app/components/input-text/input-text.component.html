@@ -1,0 +1,55 @@
+<div
+  [formGroup]="form"
+  class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2"
+>
+  <label [for]="controlName" class="font-medium">
+    {{ label }}
+    <span *ngIf="required" class="text-red-300">*</span>
+  </label>
+  <input
+    pInputText
+    [formControlName]="controlName"
+    [type]="type"
+    [ngClass]="{
+      'ng-invalid ng-dirty': formUtils.isValid(form, controlName)
+    }"
+    [id]="controlName"
+  />
+  <small *ngIf="formUtils.isValid(form, controlName)" class="text-red-400">{{
+    formUtils.getFieldError(form, controlName)
+  }}</small>
+</div>
+
+<!-- Ejemplo de input con icono -->
+<!-- <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="primerNombre" class="font-bold">Nombres</label>
+        <p-inputgroup>
+          <p-inputgroup-addon>
+            <i class="material-icons">person</i>
+          </p-inputgroup-addon>
+          <input pInputText placeholder="" />
+        </p-inputgroup>
+        @if(formUtils.isValid(formPersona, 'primerNombre')){
+        <small id="primerNombre-help" class="form-text text-red-400">{{
+          formUtils.getFieldError(formPersona, "primerNombre")
+        }}</small>
+        }
+      </div> -->
+<!-- Ejemplo input custom -->
+<!-- <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+  <label for="nombres" class="font-medium">Nombres<span class="text-red-300">*</span></label>
+  <input
+    pInputText
+    formControlName="nombres"
+    variant="outlined"
+    [ngClass]="{
+      'ng-invalid ng-dirty': formUtils.isValid(formPersona, 'nombres')
+    }"
+  />
+  @if(formUtils.isValid(formPersona, 'nombres')){
+  <small class="text-red-400">{{
+    formUtils.getFieldError(formPersona, "nombres")
+  }}</small>
+  }
+</div>
+ -->

@@ -1,0 +1,61 @@
+:host {
+  display: block;
+}
+
+/* Estilos para el sidebar en escritorio */
+.sidebar-content {
+  transition: width 0.3s ease, transform 0.3s ease;
+  height: calc(100vh - 44px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid #c3c3c377;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 280px;
+  position: relative;
+}
+
+/* Sidebar cerrado en escritorio */
+.sidebar-content.closed {
+  overflow: hidden;
+  width: 64px;
+}
+
+/* Media query para móviles y tabletas */
+@media (max-width: 768px) {
+  .sidebar-content {
+    position: fixed;
+    top: 0;
+    margin-top: 60px;
+    padding-bottom: 60px;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    z-index: 900;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+  }
+  /* Cuando el sidebar está abierto en móvil */
+  .sidebar-content.open {
+    transform: translateX(0);
+  }
+  /* Cuando está cerrado en móvil */
+  .sidebar-content.closed {
+    transform: translateX(-100%);
+    overflow: hidden;
+    width: 280px; /* Mantén ancho completo para evitar layout shift */
+  }
+}
+
+::ng-deep .p-menu {
+  /* background-color: #ebe6e7 !important; */
+  /* background-color: transparent !important; */
+  /* height: calc(100vh - 42px); */
+  /* display: flex; */
+  /* flex-direction: column; */
+  /* justify-content: start; */
+  border: 0px !important;
+}
+
+::ng-deep .p-menu-separator {
+  border-top: 0px solid var(--p-menu-separator-border-color);
+}

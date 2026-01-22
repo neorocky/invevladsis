@@ -1,0 +1,79 @@
+<p-toast />
+<p-dialog [header]="data ? 'Actualizar material' : 'Registro de materiales'" [(visible)]="visible"
+  [style]="{ width: dialogWidth }" (onHide)="cerrarModal()">
+
+  <div class="border_line"></div>
+  <form [formGroup]="materialFormulario" (ngSubmit)="$event.preventDefault(); enviarDatos()">
+    <div class="div-input">
+      <ng-container *ngIf="!data">
+        <mat-form-field>
+          <mat-select formControlName="id_codigo_partida" (selectionChange)="SeleccionCodigoPartida($event)"
+            style="width: 100%">
+            <mat-option [value]="'default'">Seleccione un código de partida</mat-option>
+            <mat-option *ngFor="let codigo of listaCodigosEntidad" [value]="codigo.id_codigo_partida">
+              ({{ codigo.codigo }}) - {{ codigo.descripcion }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-select formControlName="id_codigo_clase" (selectionChange)="SeleccionCodigoClase($event)"
+            style="width: 100%">
+            <mat-option [value]="'default'">Seleccione un código de clase</mat-option>
+            <mat-option *ngFor="let codigo of listaCodigosClase" [value]="codigo.id_codigo_clase">
+              ({{ codigo.codigo }}) - {{ codigo.descripcion }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </ng-container>
+
+
+      <mat-form-field [style]="data ? 'width:100%' : ''" *ngIf="!data">
+        <mat-label>Tipo</mat-label>
+        <input matInput placeholder="Ingrese el tipo" formControlName="codigo" (input)="onTipoChange($event)" />
+      </mat-form-field>
+
+
+      <!-- <mat-form-field>
+        <mat-select formControlName="id_proveedor" style="width: 100%">
+          <mat-option [value]="'default'">Seleccione un Proveedor</mat-option>
+          <mat-option *ngFor="let proveedor of listaProveedores" [value]="proveedor.id_proveedor">
+            {{ proveedor.razon_social }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field> -->
+
+
+      <mat-form-field>
+        <mat-select formControlName="id_unidad_medida" style="width: 100%">
+          <mat-option [value]="'default'">Seleccione una Unidad de medida</mat-option>
+          <mat-option *ngFor="let unidad of listaUnidad" [value]="unidad.id_unidad_medida">
+            {{ unidad.nombre }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="space"></div>
+      <mat-form-field *ngIf="!data">
+        <mat-label>CÓDIGO QUE SE ASINGARÁ</mat-label>
+        <input matInput placeholder="CÓDIGO QUE SE ASINGARÁ" [disabled]="true" [value]="codigo_asignacion" />
+      </mat-form-field>
+      <mat-form-field [style]="data ? 'width:100%' : ''">
+        <mat-label>Descripción</mat-label>
+        <input matInput placeholder="Ingrese la descripcion" formControlName="descripcion" />
+      </mat-form-field>
+
+
+
+    </div>
+
+    <div class="div-button">
+      <button style="background-color: #f1f5f9; color:#374a66" (click)="cerrarModal()"
+        class="px-4 py-2 rounded-lg text-white  hover:brightness-110 shadow-md transition">
+        Cancelar
+      </button>
+      <button style="background-color: #00695c"
+        class="px-4 py-2 rounded-lg text-white  hover:brightness-120 shadow-md transition">
+        Guardar
+      </button>
+    </div>
+  </form>
+</p-dialog>

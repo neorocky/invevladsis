@@ -1,0 +1,39 @@
+
+<div class="max-w-screen-2xl mx-auto px-4">
+
+  <div class="flex flex-col gap-4 p-4">
+    <p-card class="flex flex-col gap-2">
+      <h3 style="text-align: center">Gestión de identificadores de materiales</h3>
+
+      <mat-tab-group animationDuration="300ms" [(selectedIndex)]="selectedTabIndex">
+        <mat-tab label="Código de Partida">
+          <ng-template matTabContent>
+            <app-registros 
+              *ngIf="selectedTabIndex === 0" 
+              (sinRegistros)="mostrarAviso('partida')"
+              [RegistroTitulo]="'Registro de código de Partida'" 
+              [ListadoTitutlo]="'Listado de código de Partida'"
+              [rutaObtencion]="'/partida'" 
+              [nombreId]="'id_codigo_partida'">
+            </app-registros>
+          </ng-template>
+        </mat-tab>
+
+        <mat-tab label="Código de clase">
+          <ng-template matTabContent>
+            <app-registros 
+              *ngIf="selectedTabIndex === 1" 
+              (sinRegistros)="mostrarAviso('clase')"
+              [RegistroTitulo]="'Registro de código de Clase'" 
+              [ListadoTitutlo]="'Listado de código de Clase'"
+              [rutaObtencion]="'/clase'" 
+              [nombreId]="'id_codigo_clase'" 
+              [funcionExtra]="true">
+            </app-registros>
+          </ng-template>
+        </mat-tab>
+
+      </mat-tab-group>
+    </p-card>
+  </div>
+</div>

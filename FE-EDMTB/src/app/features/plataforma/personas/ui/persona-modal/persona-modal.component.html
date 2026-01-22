@@ -1,0 +1,171 @@
+<p-dialog
+  header="Información Persona"
+  [(visible)]="visible"
+  [modal]="true"
+  (onHide)="onHide()"
+  [style]="formUtils.getDialogStyle()"
+>
+  <form [formGroup]="formPersona">
+    <div class="grid grid-cols-12 gap-4 py-2">
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="nombre1"
+          label="Nombres 1"
+          [required]="true"
+        ></app-input-text>
+      </div>
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="nombre2"
+          label="Nombres 2"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="apellido1"
+          label="Apellido paterno"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="apellido2"
+          label="Apellido materno"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="apellidoC"
+          label="Apellido de casada"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="fechaNac" class="font-medium"
+          >Fecha Nacimiento<span class="ml-1 text-red-300">*</span></label
+        >
+        <p-datepicker
+          formControlName="fechaNac"
+          fluid
+          [iconDisplay]="'input'"
+          [showIcon]="true"
+          inputId="icondisplay"
+          dateFormat="dd/mm/yy"
+          [ngClass]="{
+            'ng-invalid ng-dirty': formUtils.isValid(formPersona, 'fechaNac')
+          }"
+        />
+        @if(formUtils.isValid(formPersona, 'fechaNac')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formPersona, "fechaNac")
+        }}</small>
+        }
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="nroId"
+          label="Cédula de Identidad"
+          [required]="true"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="eCivil" class="font-medium">Estado Civil</label>
+        <p-select
+          fluid
+          [options]="estadoCivilDropdown"
+          formControlName="eCivil"
+          optionLabel="label"
+          optionValue="value"
+          [ngClass]="{
+            'ng-invalid ng-dirty': formUtils.isValid(formPersona, 'eCivil')
+          }"
+        />
+
+        @if(formUtils.isValid(formPersona, 'eCivil')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formPersona, "eCivil")
+        }}</small>
+        }
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="sexo" class="font-medium"
+          >Sexo<span class="ml-1 text-red-300">*</span></label
+        >
+        <p-select
+          fluid
+          [options]="generosDropdown"
+          formControlName="sexo"
+          optionLabel="label"
+          optionValue="value"
+          [showClear]="true"
+          [ngClass]="{
+            'ng-invalid ng-dirty': formUtils.isValid(formPersona, 'sexo')
+          }"
+        />
+        @if(formUtils.isValid(formPersona, 'sexo')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formPersona, "sexo")
+        }}</small>
+        }
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="telefono"
+          label="Teléfono"
+        ></app-input-text>
+      </div>
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="email"
+          label="Correo electrónico"
+          type="email"
+        ></app-input-text>
+      </div>
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="cargo"
+          label="Cargo"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-6 flex flex-col gap-2">
+        <app-input-text
+          [form]="formPersona"
+          controlName="direccion"
+          label="Dirección"
+        ></app-input-text>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-2 mt-4">
+      <p-button
+        [label]="readonly ? 'Cerrar' : 'Cancelar'"
+        severity="secondary"
+        (click)="visible = false"
+        [disabled]="loading"
+      />
+      @if(!readonly){
+      <p-button label="Guardar" (click)="guardar()" />
+      }
+    </div>
+  </form>
+  @if(loading){
+  <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
+  }
+</p-dialog>
+<p-toast />

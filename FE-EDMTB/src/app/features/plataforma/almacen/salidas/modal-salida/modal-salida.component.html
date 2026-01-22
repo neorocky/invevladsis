@@ -1,0 +1,144 @@
+<p-toast />
+<p-dialog header="Solicitar materiales" [(visible)]="visible" [style]="{ width: dialogWidth }" (onHide)="cerrarModal()">
+
+  <div class="border_line"></div>
+  <div class="table-container">
+    <div class="div__title">
+      <h3>Información General</h3>
+      <h3>
+        Fecha registro:
+        <span *ngIf="!data">{{ salidaFormulario.get('fecha_salida')?.value}}</span>
+        <span *ngIf="data">{{ salidaFormulario.get('fecha_salida')?.value | date:
+          'yyyy-MM-dd'}}</span>
+      </h3>
+    </div>
+
+    <form [formGroup]="salidaFormulario" (ngSubmit)="$event.preventDefault(); enviarDatos()">
+      <!-- Aquí empieza el form -->
+      <div class="form-section">
+        <mat-form-field>
+          <mat-label>Destino</mat-label>
+          <input matInput formControlName="destino" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-select formControlName="id_unidad_administrativa" (selectionChange)="onUnidadSeleccionada($event)">
+            <mat-option [value]=0>Seleccione la unidad solicitante</mat-option>
+            <mat-option *ngFor="let lista of listaUnidadesAdministrativas" [value]="lista.id_unidad_administrativa">
+              {{ lista.descripcion }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>N° de Requerimiento</mat-label>
+          <input matInput formControlName="n_requerimiento_unidad" />
+        </mat-form-field>
+      </div>
+    </form> <!-- Aquí termina el form -->
+
+    <div class="search-container" *ngIf="!estado">
+      <mat-form-field style="width: 100%;">
+        <mat-label>Buscar Material</mat-label>
+        <input type="text" placeholder="Buscar por código o descripción" matInput [formControl]="filtroMateriales"
+          [matAutocomplete]="auto" />
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="seleccionarMaterial($event)">
+          <mat-option *ngFor="let material of materialesFiltrados | async" [value]="material"
+            [disabled]="material.total_ingreso === 0" [ngClass]="{'stock-cero': material.total_ingreso === 0}">
+            {{ material.descripcion }} {{ material.total_ingreso === 0 ? '--- Sin stock' : '' }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+
+    <table mat-table [dataSource]="materialesDataSource" class="mat-elevation-z8">
+      <ng-container matColumnDef="codigo_partida">
+        <th mat-header-cell *matHeaderCellDef>Partida</th>
+        <td mat-cell *matCellDef="let element">{{ element.codigo_partida }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="codigo_clase">
+        <th mat-header-cell *matHeaderCellDef>Clase</th>
+        <td mat-cell *matCellDef="let element">{{ element.codigo_clase }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tipo">
+        <th mat-header-cell *matHeaderCellDef>Tipo</th>
+        <td mat-cell *matCellDef="let element">{{ element.tipo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="descripcion">
+        <th mat-header-cell *matHeaderCellDef>Descripción</th>
+        <td mat-cell *matCellDef="let element">{{ element.descripcion }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="unidad_medida">
+        <th mat-header-cell *matHeaderCellDef>Unidad de medida</th>
+        <td mat-cell *matCellDef="let element">{{ element.unidad_medida }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="cantidad">
+        <th mat-header-cell *matHeaderCellDef>Cantidad solicitada</th>
+        <td mat-cell *matCellDef="let element">
+          <input matInput class="table-input-field" type="number" [(ngModel)]="element.cantidad"
+            (ngModelChange)="actualizarSaldo(element)" [min]="1" [max]="element.total_almacen" [disabled]="estado"
+            (keydown)="blockInvalidKeys($event)" />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="total_almacen">
+        <th mat-header-cell *matHeaderCellDef>Totales en almacén</th>
+        <td mat-cell *matCellDef="let element">{{ element.total_almacen }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="total_saldo">
+        <th mat-header-cell *matHeaderCellDef>Total saldo</th>
+        <td mat-cell *matCellDef="let element">{{ element.subtotal}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let element">
+          <ng-container *ngIf="!estado; else bloqueado">
+            <p-button icon="pi pi-trash" pTooltip="Eliminar" (click)="eliminarMaterial(element)" tooltipPosition="top"
+              styleClass="p-button-danger p-button-outlined"></p-button>
+          </ng-container>
+
+          <ng-template #bloqueado>
+            <button mat-icon-button disabled>
+              <mat-icon>lock</mat-icon>
+            </button>
+          </ng-template>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    <div class="border_line"></div>
+    <div class="form-section-button">
+      <div>
+        <button style="background-color: #f1f5f9; color:#374a66; border-radius:5px" mat-raised-button color="warn"
+          type="button" (click)="cerrarModal()">
+          <mat-icon>cancel</mat-icon> Cancelar
+        </button>
+      </div>
+
+      <div>
+        <button style="background-color: #00ab97; color: #fff; border-radius:5px;  margin-right:8px" mat-raised-button class="btn-verde"
+          (click)="docPreliminar()"
+        *ngIf="!estado">
+          Ver doc. Preliminar
+          <mat-icon>description</mat-icon>
+        </button>
+
+        <button style="background-color: #00695c; color: #fff; border-radius:5px" mat-raised-button color="primary"
+          (click)="enviarDatos()" *ngIf="!estado">
+          Solicitar
+          <mat-icon>save</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>

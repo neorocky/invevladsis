@@ -1,0 +1,161 @@
+<p-dialog
+  header="Información Espacio Comercial"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="formUtils.getDialogStyle()"
+  (onHide)="onHide()"
+>
+  <form [formGroup]="formEspacioComercial">
+    <div class="grid grid-cols-12 gap-4 py-2">
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="terminal"
+          label="Terminal"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="codigo"
+          label="Código"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="estado" class="font-medium"
+          >Estado<span class="ml-1 text-red-300">*</span></label
+        >
+        <p-select
+          fluid
+          [options]="estadosEspacioDropdown"
+          formControlName="estado"
+          optionLabel="label"
+          optionValue="value"
+          [ngClass]="{
+            'ng-invalid ng-dirty': formUtils.isValid(
+              formEspacioComercial,
+              'estado'
+            )
+          }"
+        />
+
+        @if(formUtils.isValid(formEspacioComercial, 'estado')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formEspacioComercial, "estado")
+        }}</small>
+        }
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="ubicacion"
+          label="Ubicación"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="metrosCuadrados"
+          label="Metros cuadrados"
+          type="number"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="nroAmbientes"
+          label="Nro. Ambientes"
+          type="number"
+        ></app-input-text>
+      </div>
+
+      <!-- <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="empresa"
+          label="Empresa"
+        ></app-input-text>
+      </div> -->
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="rubro"
+          label="Rubro"
+        ></app-input-text>
+      </div>
+
+      <div class="col-span-12 md:col-span-6 lg:col-span-4 flex flex-col gap-2">
+        <label for="medidorLuz" class="font-medium"
+          >Medidor de luz<span class="ml-1 text-red-300">*</span></label
+        >
+        <p-select
+          fluid
+          [options]="medidorLuzDropdown"
+          formControlName="medidorLuz"
+          optionLabel="label"
+          optionValue="value"
+          [showClear]="true"
+          [ngClass]="{
+            'ng-invalid ng-dirty': formUtils.isValid(
+              formEspacioComercial,
+              'medidorLuz'
+            )
+          }"
+        />
+        @if(formUtils.isValid(formEspacioComercial, 'medidorLuz')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formEspacioComercial, "medidorLuz")
+        }}</small>
+        }
+      </div>
+
+      <div class="col-span-12 md:col-span-8 lg:col-span-8 flex flex-col gap-2">
+        <app-input-text
+          [form]="formEspacioComercial"
+          controlName="observacion1"
+          label="Observación 1"
+        ></app-input-text>
+      </div>
+
+      <!-- <div
+        class="col-span-12 md:col-span-12 lg:col-span-12 flex flex-col gap-2"
+      >
+        <label for="seguimiento" class="font-medium">Seguimiento</label>
+        <textarea
+          formControlName="seguimiento"
+          rows="4"
+          cols="30"
+          pTextarea
+        ></textarea>
+        @if(formUtils.isValid(formEspacioComercial, 'seguimiento')){
+        <small class="text-red-400">{{
+          formUtils.getFieldError(formEspacioComercial, "seguimiento")
+        }}</small>
+        }
+      </div> -->
+    </div>
+
+    <div class="flex justify-end gap-2 mt-4">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        (click)="visible = false"
+        [disabled]="loading"
+      />
+      @if(!readonly){
+      <p-button label="Guardar" (click)="guardar()" />
+      }
+    </div>
+  </form>
+  <!-- <pre>{{ formEspacioComercial.value | json }}</pre> -->
+  @if(loading){
+  <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
+  }
+</p-dialog>
+<p-toast />

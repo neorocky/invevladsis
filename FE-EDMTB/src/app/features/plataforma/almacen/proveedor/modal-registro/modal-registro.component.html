@@ -1,0 +1,37 @@
+<p-toast />
+<p-dialog [header]="data ? 'Actualizar proveedor' : 'Registro de proveedor'" [(visible)]="visible"
+    [style]="{ width: dialogWidth }" (onHide)="cerrarModal()">
+
+    <div class="border_line"></div>
+
+    <form [formGroup]="proveedorFormulario" (ngSubmit)="$event.preventDefault(); enviarDatos()">
+        <div class="div-input">
+            <mat-form-field>
+                <mat-label>Razón social</mat-label>
+                <input matInput placeholder="Ingrese la Razón social" formControlName="razon_social">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>NIT</mat-label>
+                <input matInput placeholder="Ingrese el NIT" formControlName="nit">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Télefono</mat-label>
+                <input matInput placeholder="Ingrese el Télefono" formControlName="telefono">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Dirección</mat-label>
+                <input matInput placeholder="Ingrese la dirección" formControlName="direccion">
+            </mat-form-field>
+        </div>
+        <div class="div-button">
+            <button style="background-color: #f1f5f9; color:#374a66" (click)="cerrarModal()"
+                class="px-4 py-2 rounded-lg text-white  hover:brightness-110 shadow-md transition">
+                Cancelar
+            </button>
+            <button style="background-color: #00695c"
+                class="px-4 py-2 rounded-lg text-white  hover:brightness-120 shadow-md transition">
+                Guardar
+            </button>
+        </div>
+    </form>
+</p-dialog>

@@ -1,0 +1,124 @@
+<p-toast />
+<div class="max-w-screen-2xl mx-auto px-4">
+  <div class="flex flex-col gap-4 p-4">
+    <p-card class="flex flex-col gap-2">
+      <div class="flex justify-between items-center p-2 flex-wrap">
+        <h3 class="text-3xl my-1 font-semibold a">
+          <i class="pi pi-box" style="font-size: 1.5rem; font-weight: bold;"></i>
+          MATERIALES
+        </h3>
+
+        <p-button label="REGISTRAR" (click)="openModalRegister()">
+          <i class="pi pi-plus" style="font-weight: bold; font-size: 1.2rem"></i></p-button>
+      </div>
+      <p-divider />
+
+  <div class="grid grid-cols-12 mt-4">
+    <div class="col-span-12 sm:col-span-8 lg:col-span-6 p-2 flex flex-col">
+      <input
+        pInputText
+  (input)="onGlobalFilter($event)"
+  placeholder="Parámetro de búsqueda"
+      />
+    </div>
+  </div>
+    </p-card>
+    <p-card>
+            <p-table
+            #tablaMateriales
+        [value]="materiales"
+        [paginator]="true"
+        [rows]="5"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        responsiveLayout="scroll"
+        [loading]="loading"
+        [sortOrder]="1"
+        [globalFilterFields]="[
+          'codigoPartida.codigo',
+          'codigoClase.codigo',
+          'codigo',
+          'descripcion',
+          'unidadMedida.nombre',
+          'total_ingreso'
+        ]"
+      >
+<ng-template pTemplate="header">
+  <tr>
+    <th>N°</th>
+    <th pSortableColumn="codigoPartida.codigo">
+      Cód. Partida
+      <p-sortIcon field="codigoPartida.codigo"></p-sortIcon>
+    </th>
+    <th pSortableColumn="codigoClase.codigo">
+      Cód. Clase
+      <p-sortIcon field="codigoClase.codigo"></p-sortIcon>
+    </th>
+    <th pSortableColumn="codigo">
+      Tipo
+      <p-sortIcon field="codigo"></p-sortIcon>
+    </th>
+    <th pSortableColumn="descripcion">
+      Descripción
+      <p-sortIcon field="descripcion"></p-sortIcon>
+    </th>
+    <th pSortableColumn="unidadMedida.nombre">
+      Unidad
+      <p-sortIcon field="unidadMedida.nombre"></p-sortIcon>
+    </th>
+    <!-- <th pSortableColumn="proveedor.razon_social">
+      Proveedor
+      <p-sortIcon field="proveedor.razon_social"></p-sortIcon>
+    </th> -->
+    <th pSortableColumn="total_ingreso">
+      Ingreso
+      <p-sortIcon field="total_ingreso"></p-sortIcon>
+    </th>
+    <th>Salida</th>
+    <th>Acciones</th>
+  </tr>
+</ng-template>
+
+
+        <ng-template pTemplate="body" let-material let-i="rowIndex">
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ material.codigoPartida?.codigo || '-' }}</td>
+            <td>{{ material.codigoClase?.codigo || '-' }}</td>
+            <td>{{ material.codigo }}</td>
+            <td>{{ material.descripcion }}</td>
+            <td>{{ material.unidadMedida?.nombre || '-' }}</td>
+            <!-- <td>{{ material.proveedor?.razon_social || '-' }}</td> -->
+            <td>{{ material.total_ingreso }}</td>
+            <td>0</td>
+            <td class="flex gap-2 justify-end">
+              <p-button
+                icon="pi pi-pencil"
+                (onClick)="openModalUpdate(material)"
+                pTooltip="Editar"
+                variant="outlined"
+                tooltipPosition="top"
+              />
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                (onClick)="openModalDelete(material.id_material)"
+                pTooltip="Eliminar"
+                variant="outlined"
+                tooltipPosition="top"
+              />
+              <!-- <p-button
+                icon="pi pi-database"
+                severity="info"
+                pTooltip="Inventario"
+                variant="outlined"
+                tooltipPosition="top"
+              /> -->
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+
+    </p-card>
+  </div>
+</div>

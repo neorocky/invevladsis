@@ -1,0 +1,28 @@
+<div class="flex flex-col md:flex-row min-h-screen bg-gray-100 m-0 p-0">
+  <!-- Sección imagen: 60% -->
+  <div class="w-full md:w-[60%] flex justify-center items-center bg-white">
+    <img src="landing_1.png" alt="logo" class="max-w-full max-h-screen object-contain" />
+  </div>
+
+  <!-- Sección login: 40% -->
+  <div class="w-full md:w-[40%] flex items-center justify-center rounded-l-2xl" style="background: #623e85;">
+    <div class="p-8 bg-white rounded shadow-md w-full max-w-sm flex flex-col items-center justify-center min-w-[350px]">
+      <h2 class="text-2xl font-bold mb-6 text-center">Iniciar Sesión</h2>
+      <form [formGroup]="formLogin" (ngSubmit)="login()" class="space-y-4">
+        <div class="flex flex-col gap-4 p-2 min-w-[300px]">
+          <app-input-text [form]="formLogin" controlName="credential" label="Credencial"></app-input-text>
+          <app-input-text [form]="formLogin" controlName="password" label="Contraseña" type="password"></app-input-text>
+          <button pButton type="submit" label="INGRESAR"
+            class="w-full p-button p-component p-button-primary mt-4"></button>
+        </div>
+        @if(loading){
+        <div>
+          <p-progressbar mode="indeterminate" [style]="{ height: '6px' }" />
+        </div>
+        }
+      </form>
+    </div>
+  </div>
+
+  <p-toast />
+</div>

@@ -1,0 +1,36 @@
+<form (ngSubmit)="onBuscar()" #filtroForm="ngForm">
+  <div class="grid grid-cols-12 mt-4">
+    <div class="col-span-12 sm:col-span-8 lg:col-span-6 p-2 flex flex-col">
+      <input
+        pInputText
+        id="filtro"
+        name="filtro"
+        [(ngModel)]="filtro"
+        placeholder="Parámetro de búsqueda (Nombre, Cédula de Identidad)"
+      />
+    </div>
+  </div>
+
+  <!-- Acciones Filtro -->
+  <div class="flex gap-2 p-2 justify-end">
+    <button
+      pButton
+      type="button"
+      label="Limpiar"
+      severity="secondary"
+      size="small"
+      (click)="onLimpiar()"
+    >
+      <i class="material-icons">cleaning_services</i>
+    </button>
+
+    <button
+      pButton
+      type="submit"
+      label="Buscar"
+      icon="pi pi-search"
+      severity="contrast"
+      size="small"
+    ></button>
+  </div>
+</form>

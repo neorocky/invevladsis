@@ -1,0 +1,14 @@
+<!-- Si no inicio sesión -->
+@if(!isLoggedIn) {<app-login></app-login>}
+<!-- Comentario -->
+@if(isLoggedIn){
+<div class="h-screen flex flex-col">
+  <app-navbar></app-navbar>
+  <div class="flex flex-1 overflow-hidden mt-12">
+    <app-sidebar class="flex-none"></app-sidebar>
+    <div class="flex-1 overflow-auto bg-gray-200 dark:bg-zinc-800 pt-4">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+}

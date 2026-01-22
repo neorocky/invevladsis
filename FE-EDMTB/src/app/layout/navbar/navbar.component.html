@@ -1,0 +1,20 @@
+<div
+  class="bg-primary dark:bg-stone-900 flex justify-between shadow-md fixed w-screen p-2 z-50"
+>
+  <div>
+    <p-button
+      severity="primary"
+      icon="pi pi-bars"
+      label=""
+      (onClick)="sidebarService.toggleSidebar()"
+    />
+  </div>
+  <div class="flex items-center gap-2">
+    <!-- TODO: Agregar usuario -->
+    <span class="text-white"></span>
+    <!-- <p-button icon="pi pi-user" /> -->
+    <p-button icon="pi pi-sun" (onClick)="toggleTheme()" />
+    <p-menu #menu [model]="items" [popup]="true" />
+    <p-button (click)="menu.toggle($event)" icon="pi pi-ellipsis-v" />
+  </div>
+</div>

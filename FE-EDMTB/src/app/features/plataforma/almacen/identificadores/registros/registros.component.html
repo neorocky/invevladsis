@@ -1,0 +1,134 @@
+    <p-toast [style]="{ 'margin-top': '5vh' }"></p-toast>
+<div class="p-4">
+  <div class="flex flex-col md:flex-row gap-6">
+    <!-- Formulario -->
+    <div class="md:w-1/3 w-full">
+
+      <div class="bg-white rounded-xl shadow-md">
+        <div class="text-white text-lg font-semibold px-4 py-2 rounded-t-xl bg-primary" >
+          {{ RegistroTitulo }}
+        </div>
+
+        <div class="p-4">
+          <form [formGroup]="seccionForm" (ngSubmit)="guardarRegistro()">
+            <!-- Código de Partida -->
+            <div class="mb-4" *ngIf="funcionExtra">
+              <label for="codigoSeccion" class="block text-sm font-medium text-gray-700">Código de Partida</label>
+              <select id="codigoSeccion" formControlName="id_codigo_partida"
+                class="p-2 mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                <option value=null>Seleccione un código de partida</option>
+                <option *ngFor="let item of listaCodigosEntidad" [value]="item.id_codigo_partida">
+                  ({{ item.codigo }}) - {{ item.descripcion }}
+                </option>
+              </select>
+              <div
+                *ngIf="seccionForm.get('id_codigo_partida')?.invalid && seccionForm.get('id_codigo_partida')?.touched"
+                class="text-red-600 text-sm mt-1">
+                El código de partida es requerido
+              </div>
+            </div>
+
+            <!-- Código -->
+            <div class="mb-4">
+              <label for="codigoSeccion" class="block text-sm font-medium text-gray-700">Código (hasta 6
+                dígitos)</label>
+              <input type="text" id="codigoSeccion" maxlength="6" formControlName="codigo"
+                class="p-2 mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" />
+              <div *ngIf="seccionForm.get('codigo')?.invalid && seccionForm.get('codigo')?.touched"
+                class="text-red-600 text-sm mt-1">
+                El código es requerido y debe ser numérico
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="mb-4">
+              <label for="descripcionSeccion" class="block text-sm font-medium text-gray-700">Descripción</label>
+              <input type="text" id="descripcionSeccion" formControlName="descripcion"
+                class="p-2 mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" />
+              <div *ngIf="seccionForm.get('descripcion')?.invalid && seccionForm.get('descripcion')?.touched"
+                class="text-red-600 text-sm mt-1">
+                La descripción es requerida
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex gap-3 mt-4">
+              <button type="submit" 
+                class="bg-primary text-white px-4 py-2 rounded-md shadow hover:brightness-110 disabled:opacity-50"
+                [disabled]="seccionForm.invalid">Guardar
+              </button>
+
+              <button type="button" style="background-color: #f1f5f9; color:#374a66;"
+                class="text-white px-4 py-2 rounded-md shadow  hover:brightness-110" (click)="limpiar()">Limpiar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="md:w-2/3 w-full">
+      <div class="bg-white rounded-xl shadow-md">
+        <div class="text-white text-lg font-semibold px-4 py-2 rounded-t-xl bg-primary">
+          {{ ListadoTitutlo }}
+        </div>
+        <div class="p-4">
+          <!-- Filtro -->
+          <mat-form-field class="w-full mb-4">
+            <mat-label>Filtrar</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Buscar..." />
+          </mat-form-field>
+
+          <!-- Tabla Angular Material -->
+          <!-- Tabla Angular Material -->
+          <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 w-full">
+
+            <!-- Código de Partida (condicional) -->
+            <ng-container *ngIf="funcionExtra" matColumnDef="codigo_partida">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Código partida</th>
+              <td mat-cell *matCellDef="let seccion">{{ seccion.codigoPartida.codigo }}</td>
+            </ng-container>
+
+            <!-- Código -->
+            <ng-container matColumnDef="codigo">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ funcionExtra ? 'Código Clase' : 'Código Partida'
+                }}</th>
+              <td mat-cell *matCellDef="let seccion">{{ seccion.codigo }}</td>
+            </ng-container>
+
+            <!-- Descripción -->
+            <ng-container matColumnDef="descripcion">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Descripción</th>
+              <td mat-cell *matCellDef="let seccion">{{ seccion.descripcion }}</td>
+            </ng-container>
+
+            <!-- Acciones -->
+            <ng-container matColumnDef="acciones">
+              <th mat-header-cell *matHeaderCellDef>Acciones</th>
+              <td mat-cell *matCellDef="let seccion">
+                <p-button icon="pi pi-pencil" (click)="editarSeccion(nombreId, seccion)" pTooltip="Editar"
+                  tooltipPosition="top" styleClass="p-button-warning p-button-outlined"></p-button>
+
+                <p-button icon="pi pi-trash" (click)="eliminarRegistro(nombreId, seccion[nombreId])" pTooltip="Eliminar"
+                  tooltipPosition="top" styleClass="p-button-danger p-button-outlined"></p-button>
+              </td>
+            </ng-container>
+
+            <!-- Filas de encabezado y contenido -->
+            <tr mat-header-row
+              *matHeaderRowDef="funcionExtra ? ['codigo_partida', 'codigo', 'descripcion', 'acciones'] : ['codigo', 'descripcion', 'acciones']">
+            </tr>
+            <tr mat-row
+              *matRowDef="let row; columns: funcionExtra ? ['codigo_partida', 'codigo', 'descripcion', 'acciones'] : ['codigo', 'descripcion', 'acciones']">
+            </tr>
+          </table>
+
+          <!-- Paginación -->
+          <mat-paginator [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

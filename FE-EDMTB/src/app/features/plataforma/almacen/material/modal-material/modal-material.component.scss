@@ -1,0 +1,150 @@
+form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 0 15px 0;
+}
+
+form .div-input{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  // background: blue;
+}
+
+form .div-button{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top:15px;
+  margin-top: 30px;
+  border-top: 1px solid #9e9e9e;
+}
+
+form .div-button button:first-child{
+  font-size: 16px;
+}
+
+form .div-title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-bottom:15px;
+  margin-bottom: 45px;
+  border-bottom: 1px solid #9e9e9e;
+}
+
+form .div-title h1{
+  margin: 0;
+}
+
+mat-form-field, mat-select{
+  width: 45%;
+}
+
+
+.space{
+  width: 100%;
+  margin: 15px 0 30px;
+  background: red;
+  border-top: 1px solid #9e9e9e;
+}
+
+
+
+.image-upload-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 75% !important;
+  height: 35vh;
+  border:2px dashed  #a5a5a5 ;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 15px;
+  margin: auto;
+
+  .image-label {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .upload-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 15%;
+
+    .file-name {
+      font-size: 16px;
+      color: #555;
+      word-break: break-all;
+    }
+  }
+
+  .preview-image {
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    height: 80%;
+    margin: auto;
+  }
+}
+
+
+.border_line{
+    border-bottom: 1px solid #9e9e9e;
+    width: 100%;
+}
+
+
+
+.mat-mdc-select-panel {
+  background-color: #f1f5f9 !important; /* plomo claro */
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+.mat-mdc-option {
+  background-color: #f1f5f9 !important;
+  color: #1f2937 !important; /* gris oscuro para contraste */
+  opacity: 1 !important;
+}
+
+.mat-mdc-option:hover {
+  background-color: #e2e8f0 !important; /* un gris más oscuro */
+}
+
+.cdk-overlay-pane {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.cdk-overlay-container {
+  background-color: transparent !important;
+}
+
+.mat-mdc-select-panel .mdc-list {
+  background-color: #f1f5f9 !important;
+}
+
+
+
+
+
+
+
+
+
+
+// ... existing code ...
+
+/* Estilos para todos los mat-select, con o sin appearance */
+// ... existing code ...
+
+/* Estilo específico para el mat-select de código de partida */

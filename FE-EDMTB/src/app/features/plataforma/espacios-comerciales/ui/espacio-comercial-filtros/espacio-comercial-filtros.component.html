@@ -1,0 +1,41 @@
+<div class="grid grid-cols-12 mt-4 gap-4">
+  <div class="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-2">
+    <label for="estado" class="font-medium">Terminal</label>
+    <p-select
+      fluid
+      [options]="terminalesDropdown"
+      optionLabel="label"
+      optionValue="value"
+      [(ngModel)]="terminalSeleccionado"
+    />
+  </div>
+
+  <div class="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-2">
+    <label for="estado" class="font-medium">Estado</label>
+    <p-select
+      id="estado"
+      fluid
+      [options]="estadosDropdown"
+      optionLabel="label"
+      optionValue="value"
+      [(ngModel)]="estadoSeleccionado"
+    />
+  </div>
+  <div class="col-span-12 md:col-span-6 lg:col-span-3 flex flex-col gap-2">
+    <label for="rubro">Rubro</label>
+    <input pInputText id="Rubro" placeholder="" [(ngModel)]="filtro" />
+  </div>
+</div>
+
+<!--  Acciones Filtro -->
+<div class="flex gap-2 p-2 justify-end">
+  <p-button label="Limpiar" severity="secondary" size="small">
+    <i class="material-icons">cleaning_services</i>
+  </p-button>
+  <p-button
+    label="Buscar"
+    icon="pi pi-search"
+    severity="contrast"
+    size="small"
+  />
+</div>

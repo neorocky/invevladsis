@@ -1,0 +1,133 @@
+<p-toast />
+<div class="max-w-screen-2xl mx-auto px-4 py-6">
+
+  <p-card class="flex flex-col mb-8">
+    <div class="flex justify-between items-center p-2 flex-wrap">
+      <h3 class="text-3xl my-1 font-semibold a">
+        <i class="pi pi-sign-in" style="font-size: 1.5rem; font-weight: bold;"></i>
+        REPORTES
+      </h3>
+    </div>
+    <!-- Filtros de reporte -->
+    <div class="flex flex-wrap gap-4 items-center mt-4">
+
+      <!-- <p-dropdown 
+    [options]="[
+      {label: 'Ingresos', value: 1},
+      {label: 'Salidas', value: 2},
+      {label: 'Por Material', value: 3}
+    ]"
+    [(ngModel)]="tipoReporte"
+    placeholder="Tipo de reporte"
+    styleClass="w-48"
+  ></p-dropdown> -->
+
+
+      <!-- Selección de fechas -->
+
+      <!-- Botón para generar reporte -->
+      <!-- <button pButton type="button" label="Generar reporte" (click)="generarReporte()" class="ml-4"></button> -->
+    </div>
+
+    <p-divider />
+
+<div class="flex items-center gap-3 mb-3">
+  <label class="w-45 font-semibold">Toma de inventario:</label>
+
+  <span>Desde:</span>
+  <p-calendar 
+    [(ngModel)]="fechaInicio" 
+    [showIcon]="true" 
+    dateFormat="dd/mm/yy" 
+    styleClass="w-40">
+  </p-calendar>
+
+  <span>Hasta:</span>
+  <p-calendar 
+    [(ngModel)]="fechaFin" 
+    [showIcon]="true" 
+    dateFormat="dd/mm/yy" 
+    styleClass="w-40">
+  </p-calendar>
+
+    <button 
+    pButton 
+    type="button" 
+    label="Generar" 
+    (click)="tomaInventario()" 
+    class="p-button-sm">
+  </button>
+</div>
+
+    <p-divider />
+
+    <div class="flex items-center gap-3 mb-3">
+      <label class="w-45 font-semibold">Existencias actuales:</label>
+
+        <span>Hasta:</span>
+  <p-calendar 
+    [(ngModel)]="fechaFinExistencia" 
+    [showIcon]="true" 
+    dateFormat="dd/mm/yy" 
+    styleClass="w-40">
+  </p-calendar>
+
+
+      <button pButton type="button" label="Generar" (click)="existenciasActuales()" class="p-button-sm"></button>
+    </div>
+
+    <p-divider />
+
+<div class="flex items-center gap-4 mb-3">
+  <!-- Label -->
+  <label class="w-43 font-semibold">Kardex:</label>
+
+<p-dropdown 
+  [options]="materiales"
+  [(ngModel)]="materialSeleccionado"
+  placeholder="Selecciona un material"
+  [filter]="true"
+  filterPlaceholder="Buscar..."
+  styleClass="w-64">
+</p-dropdown>
+  <!-- Botón -->
+  <button 
+    pButton 
+    type="button" 
+    label="Generar" 
+    (click)="kardex()" 
+    class="p-button-sm">
+  </button>
+</div>
+
+
+
+
+  </p-card>
+
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Gráfico 1 -->
+    <p-card>
+      <div #graficoSolicitudIngreso style="width: 100%; height: 400px;"></div>
+    </p-card>
+
+    <!-- Gráfico 2 -->
+    <p-card>
+      <div #graficoSolicitudSalida style="width: 100%; height: 400px;"></div>
+    </p-card>
+
+    <p-card>
+      <div #graficoTipoIngreso style="width: 100%; height: 400px;"></div>
+    </p-card>
+
+    <p-card>
+      <div #graficoMateriales style="width: 100%; height: 400px;"></div>
+    </p-card>
+
+    <!-- Gráfico 4 -->
+    <!-- <p-card>
+      <div #graficoRadar style="width: 100%; height: 400px;"></div>
+    </p-card> -->
+  </div>
+</div>

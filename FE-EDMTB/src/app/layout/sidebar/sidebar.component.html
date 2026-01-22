@@ -1,0 +1,56 @@
+<div
+  class="sidebar-content flex flex-col justify-between bg-white dark:bg-zinc-900 p-1"
+  [class.open]="isVisible()"
+  [class.closed]="!isVisible()"
+>
+  <div>
+    <div *ngIf="isVisible()" class="flex flex-col items-center justify-center">
+      <div class="inline-flex items-center gap-1 px-2 py-2 mt-4">
+  <img src="landing_1.png" alt="" />
+      </div>
+
+    </div>
+
+    <p-menu [model]="items" [style]="{ backgroundColor: 'transparent' }">
+      <!-- Titulo Seccion -->
+      <ng-template #submenuheader let-item>
+        <span
+          class="font-medium text-2xl text-black dark:text-white"
+          *ngIf="isVisible()"
+          >{{ item.label }}</span
+        >
+      </ng-template>
+
+      <!-- Elementos del menü -->
+      <ng-template #item let-item>
+        <div [class]="isVisible() ? 'ml-2' : ''">
+          <a
+            [routerLink]="item.route"
+            pRipple
+            class="p-menu-item-link border-b-0 border-gray-200"
+            [class.justify-center]="!isVisible()"
+            [pTooltip]="isVisible() ? '' : item.label"
+            tooltipPosition="top"
+            [style]="!isVisible() ? 'max-width:50px' : ''"
+          >
+            <!-- Icono siempre visible -->
+            <span
+              [class]="item.icon"
+              class="text-primary"
+              style="font-size: 1.4rem"
+            ></span>
+
+            @if(isVisible()){
+            <ng-container>
+              <span class="ml-1 text-primary font-medium">{{
+                item.label
+              }}</span>
+            </ng-container>
+            }
+          </a>
+        </div>
+      </ng-template>
+    </p-menu>
+  </div>
+  <!-- <img src="landing_1.png" alt="" /> -->
+</div>

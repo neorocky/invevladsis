@@ -1,0 +1,90 @@
+<!-- <div class="contenido">
+        <div>
+            <div class="div-container-options">
+                <mat-form-field appearance="outline">
+                    <mat-label>Buscar</mat-label>
+                    <input matInput (keyup)="FiltroMedida($event)" placeholder="Escribe para buscar..." />
+                </mat-form-field>
+                <h2  class="title">Unidades de medida</h2>
+                <button mat-mini-fab color="primary" (click)="openModalMedida()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div> -->
+<p-toast />
+<div class="max-w-screen-2xl mx-auto px-4">
+  <div class="flex flex-col gap-4 p-4">
+    <p-card class="flex flex-col gap-2">
+      <div class="flex justify-between items-center p-2 flex-wrap">
+        <h3 class="text-3xl my-1 font-semibold a">
+          <i class="pi pi-tags" style="font-size: 1.5rem; font-weight: bold;"></i>
+          Unidades de medida
+        </h3>
+
+        <p-button label="REGISTRAR" (click)="openModalMedida()">
+          <i class="pi pi-plus" style="font-weight: bold; font-size: 1.2rem"></i></p-button>
+      </div>
+      <p-divider />
+
+      <div class="grid grid-cols-12 mt-4">
+        <div class="col-span-12 sm:col-span-8 lg:col-span-6 p-2 flex flex-col">
+          <input pInputText (input)="onGlobalFilter($event)" placeholder="Parámetro de búsqueda" />
+        </div>
+      </div>
+    </p-card>
+
+
+<p-card>
+  <p-table
+  #tablaUnidades
+  [value]="unidades"
+  [paginator]="true"
+  [rows]="5"
+  [rowsPerPageOptions]="[5, 10, 20]"
+  responsiveLayout="scroll"
+  scrollHeight="400px"
+  [globalFilterFields]="['nombre']"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 60px">N°</th>
+      <th pSortableColumn="nombre">
+        Unidad de medida
+        <p-sortIcon field="nombre"></p-sortIcon>
+      </th>
+      <th style="width: 120px">Acciones</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-element let-i="rowIndex">
+    <tr>
+      <td>{{ i + 1 }}</td>
+      <td>{{ element.nombre }}</td>
+      <td class="flex gap-2 justify-start">
+        <p-button
+        icon="pi pi-pencil"
+        (click)="openModalUpdateMedida(element)"
+        pTooltip="Editar"
+        tooltipPosition="top"
+        styleClass="p-button-warning p-button-outlined"
+      ></p-button>
+
+
+      <p-button
+      icon="pi pi-trash"
+      (click)="openModalDelete(element.id_unidad_medida)"
+
+      pTooltip="Eliminar"
+      tooltipPosition="top"
+      styleClass="p-button-danger p-button-outlined"
+    ></p-button>
+
+
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+</p-card>
+
+  </div>
+</div>

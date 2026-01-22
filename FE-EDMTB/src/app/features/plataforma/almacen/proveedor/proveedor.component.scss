@@ -1,0 +1,16 @@
+.div-container-options {
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between;
+    margin-bottom: 16px;
+    // background: red;
+}
+
+
+.title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #333; /* You can change the color to match your theme */
+  }

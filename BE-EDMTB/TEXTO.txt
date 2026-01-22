@@ -1,0 +1,16 @@
+PARA EJECUTAR 
+
+npm install 
+
+npx typeorm-ts-node-commonjs migration:run -d ./src/config/data-source.config.ts
+
+
+npm install pdfmake
+
+
+OBSERVACIONES 
+
+// en varios tienen dtos no tiene esa columna 
+creationUser 
+
+// en config irte a jwt.config.ts porque el código lanza error, así que lo puse 1h de manera manual

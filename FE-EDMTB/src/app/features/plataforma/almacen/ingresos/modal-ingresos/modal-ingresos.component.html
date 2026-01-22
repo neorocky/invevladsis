@@ -1,0 +1,242 @@
+<p-toast />
+<p-dialog [header]="data ? 'Actualizar ingreso' : 'Registrar ingreso'" [(visible)]="visible"
+[modal]="true"
+[dismissableMask]="false"
+[closeOnEscape]="false"
+  [style]="{ width: dialogWidth }" (onHide)="cerrarModal()">
+
+  <mat-tab-group #tabGroup (selectedTabChange)="onTabChange($event)" [(selectedIndex)]="selectedTabIndex">
+    <mat-tab label="Solicitud Ingreso" [disabled]="ingresoFormulario.get('id_unidad_administrativa')?.value === 0">
+      <form [formGroup]="ingresoFormulario" class="form-container" (ngSubmit)="$event.preventDefault(); enviarDatos()">
+        <div class="div__title">
+          <h3>Información General</h3>
+          <h3>
+            Fecha registro:
+            <span *ngIf="!data">{{ ingresoFormulario.get('fecha_ingreso')?.value}}</span>
+            <span *ngIf="data">{{ ingresoFormulario.get('fecha_ingreso')?.value | date: 'yyyy-MM-dd'}}</span>
+          </h3>
+        </div>
+        <div class="form-section">
+          <mat-form-field>
+            <mat-label>Tipo de Ingreso</mat-label>
+            <mat-select formControlName="id_opcion_ingreso" (selectionChange)="onTipoIngresoChange($event)">
+              <mat-option [value]="'default'">Seleccione una opción</mat-option>
+              <mat-option *ngFor="let opcion of listaOpcion" [value]="opcion.id_opcion_ingreso">
+                {{ opcion.descripcion }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Sub-Tipo</mat-label>
+            <mat-select formControlName="id_subopcion_ingreso">
+              <mat-option [value]="'default'">Seleccione una opción</mat-option>
+              <mat-option *ngFor="let subopcion of listaSubOpcion" [value]="subopcion.id_subopcion_ingreso">
+                {{ subopcion.descripcion }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Proveedor</mat-label>
+            <mat-select formControlName="id_proveedor" (selectionChange)="onProveedorChange($event)">
+              <mat-option [value]="'default'">Seleccione un Proveedor</mat-option>
+              <mat-option *ngFor="let proveedor of listaProveedores" [value]="proveedor.id_proveedor">
+                {{ proveedor.razon_social }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <!-- Sección dinámica según tipo de ingreso -->
+        <h3>Documentación</h3>
+        <div class="form-section">
+          <mat-form-field>
+            <mat-label>Factura</mat-label>
+            <input matInput type="number" formControlName="factura" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Fecha factura</mat-label>
+            <input matInput type="date" formControlName="fecha_factura" />
+          </mat-form-field>
+
+          <mat-form-field >
+            <mat-select formControlName="id_unidad_administrativa" (selectionChange)="onUnidadSeleccionada($event)">
+              <mat-option [value]=0>Seleccione la unidad solicitante</mat-option>
+              <mat-option *ngFor="let lista of listaUnidadesAdministrativas" [value]="lista.id_unidad_administrativa">
+                {{ lista.descripcion }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field >
+            <mat-label>N°Requerimiento</mat-label>
+            <input matInput formControlName="numero_requerimiento" />
+          </mat-form-field>
+
+          <mat-form-field *ngIf="ingresoFormulario?.get('id_opcion_ingreso')?.value == '1'">
+            <mat-label>Código del proceso</mat-label>
+            <input matInput formControlName="codigo_proceso" />
+          </mat-form-field>
+
+          <mat-form-field *ngIf="ingresoFormulario?.get('id_opcion_ingreso')?.value == '1'">
+            <mat-label>Orden de compra</mat-label>
+            <input matInput formControlName="orden_compra" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Concepto</mat-label>
+            <input matInput formControlName="concepto" />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Nit</mat-label>
+            <input matInput disabled [value]="nitProveedor" />
+          </mat-form-field>
+        </div>
+
+        <!-- Descripción y Monto -->
+        <!-- <div class="form-section">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descripción</mat-label>
+          <input matInput placeholder="Descripción" formControlName="descripcion" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="monto-field">
+          <mat-label>Monto Total</mat-label>
+          <input matInput type="number" placeholder="0.00" formControlName="monto_total" />
+          <span matPrefix class="bs-prefix">Bs.&nbsp;</span>
+        </mat-form-field>
+      </div> -->
+        <div class="form-section-button">
+          <button style="background-color: #f1f5f9; color:#374a66" (click)="cerrarModal()"
+            class="px-4 py-2 rounded-lg text-white  hover:brightness-110 shadow-md transition">
+            Cancelar
+          </button>
+          <button style="background-color: #00695c"
+            class="flex items-center px-4 py-2 rounded-lg text-white  hover:brightness-120 shadow-md transition"
+            *ngIf="!estado">
+            <mat-icon>{{ registroCompletado ? 'update' : 'save' }}</mat-icon>
+            {{ registroCompletado ? 'Actualizar' : 'Guardar' }}
+
+          </button>
+        </div>
+      </form>
+    </mat-tab>
+
+    <mat-tab label="Detalles ingreso" [disabled]="!registroCompletado">
+      <!-- Tabla de materiales -->
+      <div class="table-container">
+        <div class="search-container" *ngIf="!estado">
+          <mat-form-field style="width: 100%;">
+            <mat-label>Buscar Material</mat-label>
+            <input type="text" placeholder="Buscar por código o descripción" matInput [formControl]="filtroMateriales"
+              [matAutocomplete]="auto" />
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="seleccionarMaterial($event)">
+              <mat-option *ngFor="let material of materialesFiltrados | async" [value]="material">
+                {{ material.codigoPartida.codigo }} - {{ material.codigoClase.codigo }} - {{ material.codigo }} - {{ material.descripcion }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+
+        <table mat-table [dataSource]="materialesDataSource" class="mat-elevation-z8">
+          <ng-container matColumnDef="codigo_partida">
+            <th mat-header-cell *matHeaderCellDef>Código</th>
+            <td mat-cell *matCellDef="let element">{{ element.codigo_partida }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="codigo_clase">
+            <th mat-header-cell *matHeaderCellDef>Código</th>
+            <td mat-cell *matCellDef="let element">{{ element.codigo_clase }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="tipo">
+            <th mat-header-cell *matHeaderCellDef>Tipo</th>
+            <td mat-cell *matCellDef="let element">{{ element.tipo }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="descripcion">
+            <th mat-header-cell *matHeaderCellDef>Descripción</th>
+            <td mat-cell *matCellDef="let element">{{ element.descripcion }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="unidad_medida">
+            <th mat-header-cell *matHeaderCellDef>Unidad de medida</th>
+            <td mat-cell *matCellDef="let element">{{ element.unidad_medida }}</td>
+          </ng-container>
+
+          <!-- <ng-container matColumnDef="cantidad">
+          <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+          <td mat-cell *matCellDef="let element">{{ element.cantidad }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="precio_unitario">
+          <th mat-header-cell *matHeaderCellDef>Precio Unitario</th>
+          <td mat-cell *matCellDef="let element">{{ element.precio_unitario }}</td>
+        </ng-container> -->
+
+          <ng-container matColumnDef="cantidad">
+            <th mat-header-cell *matHeaderCellDef>Cantidad</th>
+            <td mat-cell *matCellDef="let element">
+              <input matInput class="table-input-field" type="number" [(ngModel)]="element.cantidad"
+                (ngModelChange)="actualizarSubtotal(element)" min="1" step="1" [disabled]="estado" />
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="precio_unitario">
+            <th mat-header-cell *matHeaderCellDef>Precio Unitario</th>
+            <td mat-cell *matCellDef="let element">
+              <input matInput class="table-input-field" type="number" step="0.01" [(ngModel)]="element.precio_unitario"
+                (ngModelChange)="actualizarSubtotal(element)"
+                (keypress)="validarInputDecimal($event, element.precio_unitario)" min="0" [disabled]="estado" />
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="subtotal">
+            <th mat-header-cell *matHeaderCellDef>Subtotal</th>
+            <td mat-cell *matCellDef="let element">{{ element.subtotal | number:'1.2-2' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let element">
+              <ng-container *ngIf="!estado; else bloqueado">
+                <p-button icon="pi pi-trash" pTooltip="Eliminar" (click)="eliminarMaterial(element)"
+                  tooltipPosition="top" styleClass="p-button-danger p-button-outlined"></p-button>
+              </ng-container>
+              <ng-template #bloqueado>
+                <button mat-icon-button disabled>
+                  <mat-icon>lock</mat-icon>
+                </button>
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+
+        <div class="total-section">
+          <span class="total-label">Total:</span>
+          <span class="total-amount">Bs. {{ montoTotal | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="form-section-button-record">
+          <button 
+                  style="background-color: #00ab97; color: #fff; border-radius:5px"
+          mat-raised-button class="btn-verde" (click)="docPreliminar(id_ingreso_material)" *ngIf="!estado">
+            Ver doc. Preliminar
+            <mat-icon>description</mat-icon>
+          </button>
+          <button 
+                  style="background-color: #00695c; color: #fff; border-radius:5px"
+          mat-raised-button color="primary" (click)="finalizarSolicitud()" *ngIf="!estado">
+            Finalizar solicitud de ingreso
+            <mat-icon>save</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</p-dialog>
